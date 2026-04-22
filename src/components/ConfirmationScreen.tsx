@@ -1,0 +1,97 @@
+import { useEffect, useState } from "react";
+import { Check, Clock, ChefHat, PackageCheck } from "lucide-react";
+import logoBg from "@/assets/logo-bg.png";
+
+type Stage = 0 | 1 | 2;
+
+export function ConfirmationScreen({
+  info,
+  onDone,
+}: {
+  info: { name: string; phone: string; mode: "pickup" | "delivery"; location?: string };
+  onDone: () => void;
+}) {
+  const [stage, setStage] = useState<Stage>(0);
+  const eta = 20;
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setStage(1), 3000);
+    const t2 = setTimeout(() => setStage(2), 8000);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
+  const steps = [
+    { icon: Check, label: "Order Received", desc: "Sent to Classic Restaurant" },
+    { icon: ChefHat, label: "Preparing", desc: "Chef is on it" },
+    { icon: PackageCheck, label: info.mode === "pickup" ? "Ready for Pickup" : "Out for Delivery", desc: info.mode === "pickup" ? "Come collect" : "On the way" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto max-w-2xl px-5 py-10">
+        <div className="text-center mb-8">
+          <div className="mx-auto mb-5 h-20 w-20 rounded-full grid place-items-center" style={{ background: "var(--gradient-gold)" }}>
+            <Check className="h-10 w-10 text-primary-foreground" strokeWidth={3} />
+          </div>
+          <h1 className="text-3xl font-bold">Order Confirmed</h1>
+          <p className="text-muted-foreground mt-2">Thanks {info.name.split(" ")[0]}, your food is being prepared.</p>
+        </div>
+
+        <div className="bg-card rounded-3xl p-6 border border-border shadow-[var(--shadow-card)] mb-6">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-12 w-12 rounded-full bg-[var(--gold)]/15 grid place-items-center">
+              <Clock className="h-6 w-6 text-[var(--gold)]" />
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider">Estimated Time</p>
+              <p className="text-2xl font-bold">{eta} mins</p>
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            {steps.map((s, i) => {
+              const active = i <= stage;
+              const Icon = s.icon;
+              return (
+                <div key={s.label} className="flex items-center gap-4 py-3">
+                  <div
+                    className={`h-10 w-10 rounded-full grid place-items-center transition-all ${
+                      active ? "bg-[var(--gold)] text-primary-foreground shadow-[var(--shadow-gold)]" : "bg-secondary text-muted-foreground"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className={`font-semibold ${active ? "text-foreground" : "text-muted-foreground"}`}>{s.label}</p>
+                    <p className="text-xs text-muted-foreground">{s.desc}</p>
+                  </div>
+                  {i === stage && (
+                    <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="bg-card/50 rounded-2xl p-5 border border-border/60 mb-6">
+          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3">Updates sent to</p>
+          <p className="font-semibold">{info.phone}</p>
+          <p className="text-xs text-muted-foreground mt-1">via SMS & WhatsApp</p>
+        </div>
+
+        <img src={logoBg} alt="FoodChainn × Classic Restaurant" className="w-full rounded-2xl mb-6" />
+
+        <button
+          onClick={onDone}
+          className="w-full py-4 rounded-full font-semibold bg-secondary text-foreground hover:bg-secondary/80 transition-colors"
+        >
+          Order Something Else
+        </button>
+      </div>
+    </div>
+  );
+}
