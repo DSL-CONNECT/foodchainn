@@ -1,16 +1,14 @@
 import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
 import { formatKwacha } from "@/lib/menu";
 
-export function CartSheet({
-  open,
-  onClose,
-  onCheckout,
-}: {
+type Props = {
   open: boolean;
   onClose: () => void;
-  onCheckout: () => void;
-}) {
+} & ({ onCheckout: () => void; onCheckoutHref?: undefined } | { onCheckoutHref: "/order"; onCheckout?: undefined });
+
+export function CartSheet({ open, onClose, onCheckout, onCheckoutHref }: Props) {
   const { lines, inc, dec, remove, total, count } = useCart();
 
   return (
@@ -84,13 +82,24 @@ export function CartSheet({
               <span className="text-muted-foreground">Total</span>
               <span className="text-2xl font-bold text-[var(--gold)]">{formatKwacha(total)}</span>
             </div>
-            <button
-              onClick={onCheckout}
-              className="w-full h-13 py-3.5 rounded-full font-semibold text-primary-foreground transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)]"
-              style={{ background: "var(--gradient-gold)" }}
-            >
-              Place Order
-            </button>
+            {onCheckoutHref ? (
+              <Link
+                to={onCheckoutHref}
+                onClick={onClose}
+                className="w-full block text-center h-13 py-3.5 rounded-full font-semibold text-primary-foreground transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)]"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                Place Order
+              </Link>
+            ) : (
+              <button
+                onClick={onCheckout}
+                className="w-full h-13 py-3.5 rounded-full font-semibold text-primary-foreground transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)]"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                Place Order
+              </button>
+            )}
           </div>
         )}
       </div>
