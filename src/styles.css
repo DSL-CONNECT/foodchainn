@@ -64,25 +64,25 @@
 :root {
   --radius: 1rem;
   /* FoodChainn — light cream UI, warm gold accents, deep charcoal text */
-  --background: oklch(0.99 0.005 85);
+  --background: oklch(0.985 0.012 85);
   --foreground: oklch(0.18 0.015 60);
-  --card: oklch(1 0 0);
+  --card: oklch(1 0.003 85);
   --card-foreground: oklch(0.18 0.015 60);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.015 60);
-  --primary: oklch(0.72 0.15 75);
+  --primary: oklch(0.7 0.16 70);
   --primary-foreground: oklch(0.18 0.015 60);
-  --secondary: oklch(0.96 0.012 85);
+  --secondary: oklch(0.95 0.025 85);
   --secondary-foreground: oklch(0.22 0.015 60);
-  --muted: oklch(0.96 0.012 85);
+  --muted: oklch(0.95 0.02 85);
   --muted-foreground: oklch(0.48 0.02 70);
-  --accent: oklch(0.62 0.15 145);
+  --accent: oklch(0.55 0.13 145);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(0.99 0.01 80);
-  --border: oklch(0.92 0.012 85);
-  --input: oklch(0.95 0.012 85);
-  --ring: oklch(0.72 0.15 75);
+  --border: oklch(0.9 0.02 80);
+  --input: oklch(0.94 0.02 85);
+  --ring: oklch(0.7 0.16 70);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -97,13 +97,17 @@
   --sidebar-border: oklch(0.92 0.012 85);
   --sidebar-ring: oklch(0.72 0.15 75);
   /* Brand */
-  --gold: oklch(0.72 0.15 75);
-  --gold-soft: oklch(0.82 0.12 80);
-  --cream: oklch(0.95 0.04 85);
+  --gold: oklch(0.7 0.16 70);               /* deep logo gold */
+  --gold-soft: oklch(0.82 0.13 78);
+  --leaf: oklch(0.55 0.13 145);             /* logo leaf green */
+  --leaf-soft: oklch(0.78 0.1 145);
+  --cream: oklch(0.94 0.04 85);
+  --cream-deep: oklch(0.9 0.05 82);
   --header: oklch(0.93 0.05 85);            /* warm cream — matches logo background */
   --header-foreground: oklch(0.22 0.015 60);
-  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.16 78), oklch(0.62 0.16 55));
-  --gradient-cream: linear-gradient(180deg, oklch(0.96 0.04 85), oklch(0.99 0.01 85));
+  --gradient-gold: linear-gradient(135deg, oklch(0.78 0.16 78), oklch(0.6 0.17 55));
+  --gradient-cream: linear-gradient(180deg, oklch(0.94 0.04 85), oklch(0.985 0.012 85));
+  --gradient-leaf: linear-gradient(135deg, oklch(0.6 0.14 145), oklch(0.45 0.12 150));
   --shadow-gold: 0 10px 30px -12px oklch(0.65 0.18 65 / 0.45);
   --shadow-card: 0 6px 24px -10px oklch(0.2 0.02 60 / 0.12);
 }
