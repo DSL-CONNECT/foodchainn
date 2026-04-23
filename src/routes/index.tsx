@@ -27,9 +27,13 @@ function HomePage() {
     <div className="min-h-screen bg-background pb-24">
       <AppHeader onCart={() => setCartOpen(true)} />
 
-      <main className="mx-auto max-w-5xl px-5">
-        {/* Hero */}
-        <section className="pt-8 pb-8">
+      <main>
+        {/* Hero — cream fill matching logo background */}
+        <section
+          className="border-b border-[var(--cream-deep)]"
+          style={{ background: "var(--gradient-cream)" }}
+        >
+         <div className="mx-auto max-w-5xl px-5 pt-10 pb-12">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
             <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
             <span>Classic Restaurant · Livingstone</span>
@@ -59,27 +63,36 @@ function HomePage() {
               Your Order {count > 0 && <span className="ml-1 px-2 py-0.5 rounded-full bg-[var(--gold)] text-primary-foreground text-xs">{count}</span>}
             </Link>
           </div>
+         </div>
         </section>
 
-        {/* Highlights */}
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+        {/* Highlights — white band */}
+        <section className="bg-card border-b border-border/60">
+         <div className="mx-auto max-w-5xl px-5 py-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             { icon: Clock, t: "Ready in ~20 min", d: "Fresh, fast, no waiting around." },
             { icon: Truck, t: "Pickup or delivery", d: "Anywhere in Livingstone." },
             { icon: Phone, t: "SMS updates", d: "We'll keep you posted." },
           ].map((h) => (
-            <div key={h.t} className="bg-card border border-border/60 rounded-2xl p-5">
-              <h.icon className="h-5 w-5 text-[var(--gold)]" />
+            <div key={h.t} className="bg-secondary/60 border border-border/60 rounded-2xl p-5">
+              <div className="h-9 w-9 grid place-items-center rounded-full bg-[var(--gold)]/15">
+                <h.icon className="h-5 w-5 text-[var(--gold)]" />
+              </div>
               <p className="font-semibold mt-3">{h.t}</p>
               <p className="text-xs text-muted-foreground mt-1">{h.d}</p>
             </div>
           ))}
+         </div>
         </section>
 
-        {/* Featured */}
-        <section className="mb-12">
+        {/* Featured — cream fill */}
+        <section style={{ background: "var(--cream)" }} className="border-b border-[var(--cream-deep)]">
+         <div className="mx-auto max-w-5xl px-5 py-12">
           <div className="flex items-end justify-between mb-4">
-            <h2 className="text-2xl font-bold">Featured today</h2>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--leaf)] font-semibold">Today's picks</p>
+              <h2 className="text-2xl font-bold mt-1">Featured today</h2>
+            </div>
             <Link to="/menu" className="text-xs text-[var(--gold)] font-semibold">See full menu →</Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -109,12 +122,16 @@ function HomePage() {
               </Link>
             ))}
           </div>
+         </div>
         </section>
 
-        <footer className="mt-12 pt-8 border-t border-border/60 text-center">
-          <p className="text-xs text-muted-foreground">
-            Powered by <span className="text-[var(--gold)] font-semibold">FoodChainn</span> · Classic Restaurant, Livingstone
+        {/* Footer — leaf-tinted dark band for contrast */}
+        <footer className="text-center" style={{ background: "var(--gradient-leaf)" }}>
+         <div className="mx-auto max-w-5xl px-5 py-10">
+          <p className="text-xs text-white/90">
+            Powered by <span className="text-[var(--gold-soft)] font-semibold">FoodChainn</span> · Classic Restaurant, Livingstone
           </p>
+         </div>
         </footer>
       </main>
 
