@@ -1,12 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
-import { MapPin, Search, Star } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { MapPin, Star, ArrowRight, Clock, Phone, Truck } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
-import { MenuItemCard } from "@/components/MenuItemCard";
 import { CartSheet } from "@/components/CartSheet";
-import { CheckoutScreen } from "@/components/CheckoutScreen";
-import { ConfirmationScreen } from "@/components/ConfirmationScreen";
-import { CATEGORIES, MENU, type Category } from "@/lib/menu";
+import { MENU } from "@/lib/menu";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/")({
@@ -18,65 +15,21 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "The easiest way to get food in Livingstone." },
     ],
   }),
-  component: Index,
+  component: HomePage,
 });
 
-type Screen = "shop" | "checkout" | "confirmation";
-
-function Index() {
-  const [screen, setScreen] = useState<Screen>("shop");
+function HomePage() {
   const [cartOpen, setCartOpen] = useState(false);
-  const [activeCat, setActiveCat] = useState<Category>("Local Meals");
-  const [query, setQuery] = useState("");
-  const [orderInfo, setOrderInfo] = useState<{ name: string; phone: string; mode: "pickup" | "delivery"; location?: string } | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const { count, clear } = useCart();
-
+  const { count } = useCart();
   const featured = useMemo(() => MENU.filter((m) => m.featured), []);
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return MENU.filter((m) => m.category === activeCat).filter(
-      (m) => !q || m.name.toLowerCase().includes(q) || m.description.toLowerCase().includes(q),
-    );
-  }, [activeCat, query]);
-
-  const scrollToMenu = (cat?: Category) => {
-    if (cat) setActiveCat(cat);
-    setTimeout(() => menuRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-  };
-
-  if (screen === "checkout") {
-    return (
-      <CheckoutScreen
-        onBack={() => setScreen("shop")}
-        onPlaced={(info) => {
-          setOrderInfo(info);
-          setScreen("confirmation");
-        }}
-      />
-    );
-  }
-
-  if (screen === "confirmation" && orderInfo) {
-    return (
-      <ConfirmationScreen
-        info={orderInfo}
-        onDone={() => {
-          clear();
-          setOrderInfo(null);
-          setScreen("shop");
-        }}
-      />
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background pb-24">
       <AppHeader onCart={() => setCartOpen(true)} />
 
-      <main className="mx-auto max-w-2xl px-5">
+      <main className="mx-auto max-w-5xl px-5">
         {/* Hero */}
-        <section className="pt-7 pb-6">
+        <section className="pt-8 pb-8">
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
             <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
             <span>Classic Restaurant · Livingstone</span>
@@ -84,39 +37,57 @@ function Index() {
             <Star className="h-3.5 w-3.5 fill-[var(--gold)] text-[var(--gold)]" />
             <span>4.8</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold leading-[1.05] tracking-tight">
+          <h1 className="text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight max-w-3xl">
             What are you <span className="text-[var(--gold)]">eating</span> today?
           </h1>
-          <p className="text-sm text-muted-foreground mt-3">
-            Authentic local meals, ready in minutes. No signup. Just order.
+          <p className="text-base text-muted-foreground mt-4 max-w-xl">
+            Authentic local meals, ready in minutes. The easiest way to get food in Livingstone.
           </p>
 
-          {/* Search */}
-          <div className="mt-5 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search nshima, fish, wraps..."
-              className="w-full h-12 pl-11 pr-4 rounded-full bg-card border border-border focus:border-[var(--gold)] focus:outline-none text-sm placeholder:text-muted-foreground/60"
-            />
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              to="/menu"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-primary-foreground font-semibold shadow-[var(--shadow-gold)] active:scale-[0.98] transition"
+              style={{ background: "var(--gradient-gold)" }}
+            >
+              See the Menu <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/order"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-card border border-border font-semibold hover:bg-secondary"
+            >
+              Your Order {count > 0 && <span className="ml-1 px-2 py-0.5 rounded-full bg-[var(--gold)] text-primary-foreground text-xs">{count}</span>}
+            </Link>
           </div>
         </section>
 
+        {/* Highlights */}
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+          {[
+            { icon: Clock, t: "Ready in ~20 min", d: "Fresh, fast, no waiting around." },
+            { icon: Truck, t: "Pickup or delivery", d: "Anywhere in Livingstone." },
+            { icon: Phone, t: "SMS updates", d: "We'll keep you posted." },
+          ].map((h) => (
+            <div key={h.t} className="bg-card border border-border/60 rounded-2xl p-5">
+              <h.icon className="h-5 w-5 text-[var(--gold)]" />
+              <p className="font-semibold mt-3">{h.t}</p>
+              <p className="text-xs text-muted-foreground mt-1">{h.d}</p>
+            </div>
+          ))}
+        </section>
+
         {/* Featured */}
-        <section className="mb-2">
-          <div className="flex items-end justify-between mb-3">
-            <h2 className="text-lg font-bold">Featured</h2>
-            <button onClick={() => scrollToMenu()} className="text-xs text-[var(--gold)] font-semibold">
-              See all
-            </button>
+        <section className="mb-12">
+          <div className="flex items-end justify-between mb-4">
+            <h2 className="text-2xl font-bold">Featured today</h2>
+            <Link to="/menu" className="text-xs text-[var(--gold)] font-semibold">See full menu →</Link>
           </div>
-          <div className="flex gap-3 overflow-x-auto pb-2 -mx-5 px-5 snap-x snap-mandatory scrollbar-hide">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {featured.map((item) => (
-              <button
+              <Link
                 key={item.id}
-                onClick={() => scrollToMenu(item.category)}
-                className="snap-start flex-shrink-0 w-64 text-left group"
+                to="/menu"
+                className="text-left group"
               >
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-card border border-border/60 shadow-[var(--shadow-card)]">
                   {item.image && (
@@ -127,49 +98,17 @@ function Index() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                    <p className="text-xs uppercase tracking-wider text-[var(--gold)] font-semibold">{item.category}</p>
-                    <p className="font-bold text-lg leading-tight mt-1">{item.name}</p>
-                    <p className="text-sm font-semibold mt-1 text-[var(--gold)]">
+                  <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
+                    <p className="text-[10px] uppercase tracking-wider text-[var(--gold)] font-semibold">{item.category}</p>
+                    <p className="font-bold text-sm leading-tight mt-1">{item.name}</p>
+                    <p className="text-xs font-semibold mt-1 text-[var(--gold)]">
                       from K{Math.min(...item.variants.map((v) => v.price))}
                     </p>
                   </div>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
-        </section>
-
-        {/* Categories */}
-        <section ref={menuRef} className="pt-6">
-          <h2 className="text-lg font-bold mb-3">Menu</h2>
-          <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-3 scrollbar-hide">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCat(cat)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeCat === cat
-                    ? "bg-foreground text-background"
-                    : "bg-card text-muted-foreground hover:text-foreground border border-border/60"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-            {filtered.map((item) => (
-              <MenuItemCard key={item.id} item={item} />
-            ))}
-          </div>
-
-          {filtered.length === 0 && (
-            <div className="text-center py-16 text-muted-foreground">
-              <p>No matches in this category.</p>
-            </div>
-          )}
         </section>
 
         <footer className="mt-12 pt-8 border-t border-border/60 text-center">
@@ -179,30 +118,10 @@ function Index() {
         </footer>
       </main>
 
-      {/* Sticky cart bar */}
-      {count > 0 && !cartOpen && (
-        <div className="fixed bottom-4 inset-x-0 z-30 px-5">
-          <button
-            onClick={() => setCartOpen(true)}
-            className="mx-auto max-w-2xl w-full flex items-center justify-between px-5 py-4 rounded-full text-primary-foreground font-semibold shadow-[var(--shadow-gold)] active:scale-[0.98] transition-transform"
-            style={{ background: "var(--gradient-gold)" }}
-          >
-            <span className="flex items-center gap-2">
-              <span className="h-7 w-7 grid place-items-center rounded-full bg-black/20 text-sm">{count}</span>
-              View Cart
-            </span>
-            <span>Checkout →</span>
-          </button>
-        </div>
-      )}
-
       <CartSheet
         open={cartOpen}
         onClose={() => setCartOpen(false)}
-        onCheckout={() => {
-          setCartOpen(false);
-          setScreen("checkout");
-        }}
+        onCheckoutHref="/order"
       />
     </div>
   );
