@@ -36,8 +36,12 @@ function MenuPage() {
     <div className="min-h-screen bg-background pb-32">
       <AppHeader onCart={() => setCartOpen(true)} />
 
-      <main className="mx-auto max-w-5xl px-5">
-        <section className="pt-7 pb-4">
+      <section
+        className="border-b border-[var(--cream-deep)]"
+        style={{ background: "var(--gradient-cream)" }}
+      >
+        <div className="mx-auto max-w-5xl px-5 pt-8 pb-6">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--leaf)] font-semibold">Classic Restaurant</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Our Menu</h1>
           <p className="text-sm text-muted-foreground mt-2">Tap a category, add what you love.</p>
 
@@ -47,19 +51,21 @@ function MenuPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search nshima, fish, wraps..."
-              className="w-full h-12 pl-11 pr-4 rounded-full bg-card border border-border focus:border-[var(--gold)] focus:outline-none text-sm placeholder:text-muted-foreground/60"
+              className="w-full h-12 pl-11 pr-4 rounded-full bg-card border border-border focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/30 focus:outline-none text-sm placeholder:text-muted-foreground/60"
             />
           </div>
-        </section>
+        </div>
+      </section>
 
-        <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-3 scrollbar-hide sticky top-16 z-30 bg-background/95 backdrop-blur py-2">
+      <main className="mx-auto max-w-5xl px-5">
+        <div className="flex gap-2 overflow-x-auto -mx-5 px-5 pb-3 scrollbar-hide sticky top-16 z-30 bg-background/95 backdrop-blur py-3 border-b border-border/60">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCat(cat)}
               className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 activeCat === cat
-                  ? "bg-foreground text-background"
+                  ? "bg-[var(--gold)] text-primary-foreground shadow-[var(--shadow-gold)]"
                   : "bg-card text-muted-foreground hover:text-foreground border border-border/60"
               }`}
             >
@@ -68,7 +74,7 @@ function MenuPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
           {filtered.map((item) => (
             <MenuItemCard key={item.id} item={item} />
           ))}
