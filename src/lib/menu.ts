@@ -1,11 +1,15 @@
-import shallata from "@/assets/food/shallata-wrap.jpg";
+import shallataWrap from "@/assets/food/shallata-wrap.jpg";
 import chickenWrap from "@/assets/food/chicken-wrap.jpg";
-import sausage from "@/assets/food/sausage-fries.jpg";
-import tbone from "@/assets/food/tbone-fries.jpg";
-import fish from "@/assets/food/fish-fries.jpg";
-import nshimaStew from "@/assets/food/nshima-chicken-stew.jpg";
-import nshimaGrilled from "@/assets/food/nshima-grilled-chicken.jpg";
-import nshimaVillage from "@/assets/food/nshima-village-chicken.jpg";
+import sausageFries from "@/assets/food/sausage-fries.jpg";
+import tboneFries from "@/assets/food/tbone-fries.jpg";
+import fishFries from "@/assets/food/fish-fries.jpg";
+import nshimaChickenStew from "@/assets/food/nshima-chicken-stew.jpg";
+import nshimaGrilledChicken from "@/assets/food/nshima-grilled-chicken.jpg";
+import nshimaVillageChicken from "@/assets/food/nshima-village-chicken.jpg";
+import nshimaFish from "@/assets/food/nshima-fish.png";
+import nshimaBeef from "@/assets/food/nshima-beef.png";
+import nshimaKapenta from "@/assets/food/nshima-kapenta.png";
+import kapentaPlate from "@/assets/food/kapenta-plate.png";
 
 export type Category = "Local Meals" | "Quick Bites" | "Specials" | "Drinks" | "Extras";
 
@@ -28,7 +32,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with T-Bone",
     description: "Char-grilled T-bone steak served with fresh nshima.",
     category: "Local Meals",
-    image: nshimaGrilled,
+    image: tboneFries,
     variants: [{ label: "Small", price: 60 }, { label: "Big", price: 90 }],
     featured: true,
   },
@@ -37,7 +41,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Fish",
     description: "Pan-fried bream with nshima and relish.",
     category: "Local Meals",
-    image: fish,
+    image: nshimaFish,
     variants: [{ label: "Half Fish", price: 60 }, { label: "Full", price: 90 }],
   },
   {
@@ -45,7 +49,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Beef",
     description: "Tender beef stew with hot nshima.",
     category: "Local Meals",
-    image: nshimaStew,
+    image: nshimaBeef,
     variants: [{ label: "1 Piece", price: 35 }, { label: "2 Pieces", price: 80 }],
   },
   {
@@ -53,7 +57,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Grilled Chicken",
     description: "Smoky grilled chicken with nshima and greens.",
     category: "Local Meals",
-    image: nshimaVillage,
+    image: nshimaGrilledChicken,
     variants: [{ label: "Plate", price: 40 }],
     featured: true,
   },
@@ -62,7 +66,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Chicken Stew",
     description: "Slow-cooked chicken stew over nshima.",
     category: "Local Meals",
-    image: nshimaStew,
+    image: nshimaChickenStew,
     variants: [{ label: "Plate", price: 40 }],
   },
   {
@@ -70,7 +74,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Village Chicken",
     description: "Traditional free-range village chicken.",
     category: "Local Meals",
-    image: nshimaVillage,
+    image: nshimaVillageChicken,
     variants: [{ label: "Plate", price: 60 }],
   },
   {
@@ -78,6 +82,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Kapenta",
     description: "Crispy kapenta served with nshima.",
     category: "Local Meals",
+    image: nshimaKapenta,
     variants: [{ label: "Plate", price: 40 }],
   },
   {
@@ -92,6 +97,7 @@ export const MENU: MenuItem[] = [
     name: "Nshima with Boiled Dry Fish",
     description: "Traditional boiled dry fish with nshima.",
     category: "Local Meals",
+    image: kapentaPlate,
     variants: [{ label: "Plate", price: 80 }],
   },
   {
@@ -115,7 +121,7 @@ export const MENU: MenuItem[] = [
     name: "T-Bone & Fries",
     description: "Grilled T-bone steak with seasoned fries and slaw.",
     category: "Specials",
-    image: tbone,
+    image: tboneFries,
     variants: [{ label: "Plate", price: 165 }],
     featured: true,
   },
@@ -124,7 +130,7 @@ export const MENU: MenuItem[] = [
     name: "Fish & Chips",
     description: "Whole grilled fish, golden fries and salad.",
     category: "Specials",
-    image: fish,
+    image: fishFries,
     variants: [{ label: "Plate", price: 175 }],
   },
   {
@@ -132,7 +138,7 @@ export const MENU: MenuItem[] = [
     name: "Chicken & Chips",
     description: "Crispy chicken pieces with chips.",
     category: "Specials",
-    image: nshimaVillage,
+    image: nshimaGrilledChicken,
     variants: [{ label: "1 Piece", price: 65 }, { label: "3 Pieces", price: 155 }],
   },
 
@@ -142,7 +148,7 @@ export const MENU: MenuItem[] = [
     name: "Shallata Wrap & Fries",
     description: "Shawarma-style wrap with fresh salad and crispy fries.",
     category: "Quick Bites",
-    image: shallata,
+    image: shallataWrap,
     variants: [{ label: "With Fries", price: 75 }],
     featured: true,
   },
@@ -159,7 +165,7 @@ export const MENU: MenuItem[] = [
     name: "Sausage & Chips",
     description: "Juicy sausage with seasoned chips.",
     category: "Quick Bites",
-    image: sausage,
+    image: sausageFries,
     variants: [{ label: "1 Sausage", price: 45 }, { label: "2 Sausages", price: 90 }],
   },
   {
@@ -167,7 +173,7 @@ export const MENU: MenuItem[] = [
     name: "Plain Fries",
     description: "Golden, crispy fries.",
     category: "Quick Bites",
-    image: sausage,
+    image: sausageFries,
     variants: [{ label: "Portion", price: 25 }],
   },
 
