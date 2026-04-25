@@ -30,7 +30,7 @@ function HomePage() {
       <main>
         {/* Hero — cream fill matching logo background */}
         <section
-          className="border-b border-[var(--cream-deep)]"
+          className="relative"
           style={{ background: "var(--gradient-cream)" }}
         >
          <div className="mx-auto max-w-5xl px-5 pt-10 pb-12">
@@ -64,10 +64,11 @@ function HomePage() {
             </Link>
           </div>
          </div>
+         <div className="divider-soft" />
         </section>
 
         {/* Highlights — white band */}
-        <section className="bg-card border-b border-border/60">
+        <section className="bg-card relative">
          <div className="mx-auto max-w-5xl px-5 py-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             { icon: Clock, t: "Ready in ~20 min", d: "Fresh, fast, no waiting around." },
@@ -83,10 +84,11 @@ function HomePage() {
             </div>
           ))}
          </div>
+         <div className="divider-gold" />
         </section>
 
         {/* Featured — cream fill */}
-        <section style={{ background: "var(--cream)" }} className="border-b border-[var(--cream-deep)]">
+        <section style={{ background: "var(--cream)" }} className="relative">
          <div className="mx-auto max-w-5xl px-5 py-12">
           <div className="flex items-end justify-between mb-4">
             <div>
@@ -123,6 +125,7 @@ function HomePage() {
             ))}
           </div>
          </div>
+         <div className="divider-soft" />
         </section>
 
         {/* Footer — leaf-tinted dark band for contrast */}
