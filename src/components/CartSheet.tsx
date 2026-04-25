@@ -1,7 +1,8 @@
-import { Minus, Plus, Trash2, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
 import { formatKwacha } from "@/lib/menu";
+import { EmptyState } from "@/components/EmptyState";
 
 type Props = {
   open: boolean;
@@ -34,12 +35,22 @@ export function CartSheet({ open, onClose, onCheckout, onCheckoutHref }: Props) 
 
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {lines.length === 0 && (
-            <div className="h-full grid place-items-center text-center py-20">
-              <div>
-                <div className="text-5xl mb-3">🍽️</div>
-                <p className="text-muted-foreground">Your cart is empty</p>
-                <p className="text-xs text-muted-foreground mt-1">Add something delicious</p>
-              </div>
+            <div className="h-full grid place-items-center">
+              <EmptyState
+                icon={ShoppingBag}
+                title="Your cart is empty"
+                description="Browse the menu and add something delicious to get started."
+                action={
+                  <Link
+                    to="/menu"
+                    onClick={onClose}
+                    className="px-6 py-3 rounded-full font-semibold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)] active:scale-95 transition"
+                    style={{ background: "var(--gradient-gold)" }}
+                  >
+                    Browse menu
+                  </Link>
+                }
+              />
             </div>
           )}
           {lines.map((l) => (
