@@ -118,6 +118,9 @@
   --shadow-gold: 0 10px 30px -12px oklch(0.7 0.18 70 / 0.5);
   --shadow-card: 0 8px 28px -12px oklch(0.16 0.01 60 / 0.18);
   --shadow-elegant: 0 20px 50px -20px oklch(0.16 0.01 60 / 0.35);
+  /* Soft divider gradient (gold → leaf) for premium section breaks */
+  --divider-soft: linear-gradient(90deg, transparent, oklch(0.74 0.16 75 / 0.35), oklch(0.62 0.18 145 / 0.35), transparent);
+  --divider-gold: linear-gradient(90deg, transparent, oklch(0.74 0.16 75 / 0.5), transparent);
 }
 
 .dark {
@@ -166,6 +169,18 @@
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11", "kern";
+    letter-spacing: -0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.022em;
+    font-feature-settings: "ss01", "kern";
+  }
+
+  /* Premium tabular numerals for prices */
+  .tabular-nums, [class*="text-[var(--gold)]"]:where(.font-bold, .font-semibold) {
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -173,4 +188,38 @@
   &::-webkit-scrollbar { display: none; }
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ===== Premium UI utilities ===== */
+@utility divider-soft {
+  height: 1px;
+  width: 100%;
+  background: var(--divider-soft);
+  border: 0;
+}
+
+@utility divider-gold {
+  height: 1px;
+  width: 100%;
+  background: var(--divider-gold);
+  border: 0;
+}
+
+/* Themed shimmer skeleton — charcoal/gold/leaf tinted */
+@utility skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    100deg,
+    oklch(0.94 0.012 80) 30%,
+    oklch(0.88 0.04 80) 50%,
+    oklch(0.94 0.012 80) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }

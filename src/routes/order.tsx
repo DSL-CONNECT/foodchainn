@@ -7,6 +7,7 @@ import { formatKwacha } from "@/lib/menu";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { EmptyState } from "@/components/EmptyState";
 
 export const Route = createFileRoute("/order")({
   head: () => ({
@@ -81,19 +82,21 @@ function OrderPage() {
     return (
       <div className="min-h-screen bg-background">
         <AppHeader />
-        <main className="mx-auto max-w-md px-5 py-20 text-center">
-          <div className="mx-auto h-16 w-16 rounded-full bg-card grid place-items-center mb-4 border border-border">
-            <ShoppingBag className="h-7 w-7 text-muted-foreground" />
-          </div>
-          <h1 className="text-2xl font-bold">Your order is empty</h1>
-          <p className="text-muted-foreground mt-2">Add a few delicious things to get started.</p>
-          <Link
-            to="/menu"
-            className="inline-flex mt-6 px-6 py-3 rounded-full font-semibold text-primary-foreground shadow-[var(--shadow-gold)]"
-            style={{ background: "var(--gradient-gold)" }}
-          >
-            Browse the menu
-          </Link>
+        <main className="mx-auto max-w-md px-5 py-16">
+          <EmptyState
+            icon={ShoppingBag}
+            title="Your order is empty"
+            description="Add a few delicious things from the menu to get started."
+            action={
+              <Link
+                to="/menu"
+                className="px-6 py-3 rounded-full font-semibold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)] active:scale-95 transition"
+                style={{ background: "var(--gradient-gold)" }}
+              >
+                Browse the menu
+              </Link>
+            }
+          />
         </main>
       </div>
     );
