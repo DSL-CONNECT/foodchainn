@@ -23,33 +23,49 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
   };
 
   return (
-    <div className="group bg-card rounded-2xl overflow-hidden border border-border/60 shadow-[var(--shadow-card)] transition-all hover:border-[var(--gold)]/40">
-      {item.image && (
-        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+    <article className="group bg-card rounded-3xl overflow-hidden border border-border/60 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--gold)]/40 hover:shadow-[var(--shadow-elegant)] flex flex-col">
+      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+        {item.image ? (
           <img
             src={item.image}
             alt={item.name}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
-        </div>
-      )}
-      <div className="p-4 space-y-3">
-        <div>
-          <h3 className="font-semibold text-foreground leading-tight">{item.name}</h3>
-          <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{item.description}</p>
-        </div>
+        ) : (
+          <div className="absolute inset-0 grid place-items-center text-4xl text-muted-foreground/40">🍽️</div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+        {item.featured && (
+          <span
+            className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
+            style={{ background: "var(--gradient-gold)" }}
+          >
+            Featured
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-col flex-1 p-5 gap-4">
+        <header className="space-y-1.5">
+          <h3 className="text-base font-bold text-foreground leading-snug tracking-tight line-clamp-1">
+            {item.name}
+          </h3>
+          <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-2 min-h-[2.6em]">
+            {item.description}
+          </p>
+        </header>
+
         {item.variants.length > 1 && (
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {item.variants.map((v, i) => (
               <button
                 key={v.label}
                 onClick={() => setVariantIdx(i)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all ${
                   i === variantIdx
-                    ? "bg-[var(--gold)] text-primary-foreground"
-                    : "bg-secondary text-muted-foreground hover:text-foreground"
+                    ? "bg-[var(--gold)] text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
+                    : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80"
                 }`}
               >
                 {v.label}
@@ -57,23 +73,33 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
             ))}
           </div>
         )}
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-lg font-bold text-[var(--gold)]">
-            {variant.price === 0 ? "Free" : formatKwacha(variant.price)}
-          </span>
+
+        <div className="mt-auto pt-3 border-t border-border/50 flex items-center justify-between gap-3">
+          <div className="flex flex-col">
+            <span className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground/70 font-semibold">Price</span>
+            <span className="text-xl font-bold text-[var(--gold)] tabular-nums leading-tight">
+              {variant.price === 0 ? "Free" : formatKwacha(variant.price)}
+            </span>
+          </div>
           <button
             onClick={handleAdd}
-            className={`h-9 px-3 rounded-full inline-flex items-center gap-1.5 text-sm font-semibold transition-all active:scale-95 ${
+            aria-label={`Add ${item.name} to cart`}
+            className={`h-11 px-5 rounded-full inline-flex items-center gap-1.5 text-sm font-bold tracking-wide transition-all active:scale-95 shadow-[var(--shadow-card)] ${
               justAdded
-                ? "bg-[var(--accent)] text-accent-foreground"
-                : "bg-foreground text-background hover:bg-[var(--gold)] hover:text-primary-foreground"
+                ? "text-white"
+                : "text-[oklch(0.14_0.012_60)] hover:shadow-[var(--shadow-gold)]"
             }`}
+            style={
+              justAdded
+                ? { background: "var(--gradient-leaf)" }
+                : { background: "var(--gradient-gold)" }
+            }
           >
             {justAdded ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             {justAdded ? "Added" : "Add"}
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
