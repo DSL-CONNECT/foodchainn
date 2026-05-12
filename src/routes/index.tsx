@@ -51,16 +51,16 @@ function HomePage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               to="/menu"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-primary-foreground font-semibold shadow-[var(--shadow-gold)] active:scale-[0.98] transition"
-              style={{ background: "var(--gradient-gold)" }}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-bold tracking-wide shadow-[var(--shadow-gold)] active:scale-[0.98] transition hover:brightness-110"
+              style={{ background: "var(--gradient-terracotta)" }}
             >
               See the Menu <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/order"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-card border border-border font-semibold hover:bg-secondary"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-card border border-[var(--gold)]/40 font-semibold hover:bg-secondary hover:border-[var(--gold)]/70 transition"
             >
-              Your Order {count > 0 && <span className="ml-1 px-2 py-0.5 rounded-full bg-[var(--gold)] text-primary-foreground text-xs">{count}</span>}
+              Your Order {count > 0 && <span className="ml-1 px-2 py-0.5 rounded-full bg-[var(--gold)] text-[oklch(0.14_0.012_60)] text-xs font-bold">{count}</span>}
             </Link>
           </div>
          </div>
@@ -112,7 +112,7 @@ function HomePage() {
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.005_60)]/90 via-[oklch(0.16_0.005_60)]/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
                     <p className="text-[10px] uppercase tracking-wider text-[var(--gold)] font-semibold">{item.category}</p>
                     <p className="font-bold text-sm leading-tight mt-1">{item.name}</p>
