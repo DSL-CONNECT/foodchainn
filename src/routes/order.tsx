@@ -217,8 +217,8 @@ function OrderPage() {
           <button
             type="submit"
             disabled={!valid || submitting}
-            className="w-full py-4 rounded-full font-semibold text-primary-foreground transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-[var(--shadow-gold)]"
-            style={{ background: "var(--gradient-gold)" }}
+            className="w-full py-4 rounded-full font-bold tracking-wide text-[oklch(0.14_0.012_60)] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-[var(--shadow-gold)] hover:brightness-105"
+            style={{ background: "var(--gradient-terracotta)", color: "white" }}
           >
             {submitting ? "Sending to kitchen..." : "Place Order"}
           </button>
