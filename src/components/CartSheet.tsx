@@ -97,7 +97,7 @@ export function CartSheet({ open, onClose, onCheckout, onCheckoutHref }: Props) 
               <Link
                 to={onCheckoutHref}
                 onClick={onClose}
-                className="w-full block text-center h-13 py-3.5 rounded-full font-semibold text-primary-foreground transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)]"
+                className="w-full block text-center h-13 py-3.5 rounded-full font-bold tracking-wide text-[oklch(0.14_0.012_60)] transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)] hover:brightness-105"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 Place Order
@@ -105,7 +105,7 @@ export function CartSheet({ open, onClose, onCheckout, onCheckoutHref }: Props) 
             ) : (
               <button
                 onClick={onCheckout}
-                className="w-full h-13 py-3.5 rounded-full font-semibold text-primary-foreground transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)]"
+                className="w-full h-13 py-3.5 rounded-full font-bold tracking-wide text-[oklch(0.14_0.012_60)] transition-transform active:scale-[0.98] shadow-[var(--shadow-gold)] hover:brightness-105"
                 style={{ background: "var(--gradient-gold)" }}
               >
                 Place Order
