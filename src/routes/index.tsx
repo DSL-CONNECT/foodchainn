@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { MapPin, Star, ArrowRight, Clock, Phone, Truck } from "lucide-react";
+import { Plus, Check, ShoppingBag, MapPin, Star } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { CartSheet } from "@/components/CartSheet";
-import { MENU } from "@/lib/menu";
+import { MENU, formatKwacha, type MenuItem } from "@/lib/menu";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/")({
@@ -21,128 +21,176 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   const [cartOpen, setCartOpen] = useState(false);
   const { count } = useCart();
-  const featured = useMemo(() => MENU.filter((m) => m.featured), []);
+
+  // Food-first: every item with an image, biggest/featured first
+  const items = useMemo(() => {
+    const withImage = MENU.filter((m) => !!m.image);
+    return [
+      ...withImage.filter((m) => m.featured),
+      ...withImage.filter((m) => !m.featured),
+    ];
+  }, []);
+
+  const hero = items[0];
+  const rest = items.slice(1);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-32">
       <AppHeader onCart={() => setCartOpen(true)} />
 
-      <main>
-        {/* Hero — cream fill matching logo background */}
-        <section
-          className="relative"
-          style={{ background: "var(--gradient-cream)" }}
-        >
-         <div className="mx-auto max-w-5xl px-5 pt-10 pb-12">
-          <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3">
-            <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
-            <span>Classic Restaurant · Livingstone</span>
-            <span className="mx-1">•</span>
-            <Star className="h-3.5 w-3.5 fill-[var(--gold)] text-[var(--gold)]" />
-            <span>4.8</span>
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight max-w-3xl">
-            What are you <span className="text-[var(--gold)]">eating</span> today?
-          </h1>
-          <p className="text-base text-muted-foreground mt-4 max-w-xl">
-            Authentic local meals, ready in minutes. The easiest way to get food in Livingstone.
-          </p>
+      <main className="mx-auto max-w-6xl px-4 sm:px-5 pt-4 sm:pt-6">
+        {/* Tiny location strip */}
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3 px-1">
+          <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
+          <span className="font-medium">Classic Restaurant · Livingstone</span>
+          <span className="mx-1">•</span>
+          <Star className="h-3.5 w-3.5 fill-[var(--gold)] text-[var(--gold)]" />
+          <span>4.8</span>
+        </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              to="/menu"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-bold tracking-wide shadow-[var(--shadow-gold)] active:scale-[0.98] transition hover:brightness-110"
-              style={{ background: "var(--gradient-terracotta)" }}
-            >
-              See the Menu <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/order"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-card border border-[var(--gold)]/40 font-semibold hover:bg-secondary hover:border-[var(--gold)]/70 transition"
-            >
-              Your Order {count > 0 && <span className="ml-1 px-2 py-0.5 rounded-full bg-[var(--gold)] text-[oklch(0.14_0.012_60)] text-xs font-bold">{count}</span>}
-            </Link>
-          </div>
-         </div>
-         <div className="divider-soft" />
-        </section>
+        {/* HERO food card */}
+        {hero && <HeroFoodCard item={hero} />}
 
-        {/* Highlights — white band */}
-        <section className="bg-card relative">
-         <div className="mx-auto max-w-5xl px-5 py-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          {[
-            { icon: Clock, t: "Ready in ~20 min", d: "Fresh, fast, no waiting around." },
-            { icon: Truck, t: "Pickup or delivery", d: "Anywhere in Livingstone." },
-            { icon: Phone, t: "SMS updates", d: "We'll keep you posted." },
-          ].map((h) => (
-            <div key={h.t} className="bg-secondary/60 border border-border/60 rounded-2xl p-5">
-              <div className="h-9 w-9 grid place-items-center rounded-full bg-[var(--gold)]/15">
-                <h.icon className="h-5 w-5 text-[var(--gold)]" />
-              </div>
-              <p className="font-semibold mt-3">{h.t}</p>
-              <p className="text-xs text-muted-foreground mt-1">{h.d}</p>
-            </div>
+        {/* Big food grid */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {rest.map((item) => (
+            <FoodCard key={item.id} item={item} />
           ))}
-         </div>
-         <div className="divider-gold" />
-        </section>
+        </div>
+      </main>
 
-        {/* Featured — cream fill */}
-        <section style={{ background: "var(--cream)" }} className="relative">
-         <div className="mx-auto max-w-5xl px-5 py-12">
-          <div className="flex items-end justify-between mb-4">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--leaf)] font-semibold">Today's picks</p>
-              <h2 className="text-2xl font-bold mt-1">Featured today</h2>
-            </div>
-            <Link to="/menu" className="text-xs text-[var(--gold)] font-semibold">See full menu →</Link>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {featured.map((item) => (
-              <Link
-                key={item.id}
-                to="/menu"
-                className="text-left group"
-              >
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-card border border-border/60 shadow-[var(--shadow-card)]">
-                  {item.image && (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.005_60)]/90 via-[oklch(0.16_0.005_60)]/20 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-                    <p className="text-[10px] uppercase tracking-wider text-[var(--gold)] font-semibold">{item.category}</p>
-                    <p className="font-bold text-sm leading-tight mt-1">{item.name}</p>
-                    <p className="text-xs font-semibold mt-1 text-[var(--gold)]">
-                      from K{Math.min(...item.variants.map((v) => v.price))}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-         </div>
-         <div className="divider-soft" />
-        </section>
+      {/* Sticky cart bar */}
+      {count > 0 && !cartOpen && (
+        <div className="fixed bottom-4 inset-x-0 z-30 px-5">
+          <Link
+            to="/order"
+            className="mx-auto max-w-2xl w-full flex items-center justify-between px-5 py-4 rounded-full text-white font-bold tracking-wide shadow-[var(--shadow-gold)] active:scale-[0.98] transition-transform hover:brightness-110"
+            style={{ background: "var(--gradient-terracotta)" }}
+          >
+            <span className="flex items-center gap-2">
+              <span className="h-7 w-7 grid place-items-center rounded-full bg-white/20 text-sm font-bold">{count}</span>
+              View Order
+            </span>
+            <span className="inline-flex items-center gap-1.5"><ShoppingBag className="h-4 w-4" /> Checkout →</span>
+          </Link>
+        </div>
+      )}
 
-        {/* Footer — leaf-tinted dark band for contrast */}
-        <footer className="text-center" style={{ background: "var(--gradient-leaf)" }}>
-         <div className="mx-auto max-w-5xl px-5 py-10">
+      <footer className="text-center mt-12" style={{ background: "var(--gradient-leaf)" }}>
+        <div className="mx-auto max-w-5xl px-5 py-8">
           <p className="text-xs text-white/90">
             Powered by <span className="text-[var(--gold-soft)] font-semibold">FoodChainn</span> · Classic Restaurant, Livingstone
           </p>
-         </div>
-        </footer>
-      </main>
+        </div>
+      </footer>
 
-      <CartSheet
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        onCheckoutHref="/order"
-      />
+      <CartSheet open={cartOpen} onClose={() => setCartOpen(false)} onCheckoutHref="/order" />
     </div>
+  );
+}
+
+function useQuickAdd(item: MenuItem) {
+  const { add } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const variant = item.variants[0];
+  const onAdd = () => {
+    add({
+      itemId: item.id,
+      name: item.name,
+      variantLabel: variant.label,
+      price: variant.price,
+      image: item.image,
+    });
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 900);
+  };
+  return { onAdd, justAdded, variant };
+}
+
+function HeroFoodCard({ item }: { item: MenuItem }) {
+  const { onAdd, justAdded, variant } = useQuickAdd(item);
+  return (
+    <article className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-elegant)] aspect-[16/10] sm:aspect-[21/9]">
+      <img
+        src={item.image}
+        alt={item.name}
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.012_60)]/95 via-[oklch(0.10_0.012_60)]/35 to-transparent" />
+      <span
+        className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
+        style={{ background: "var(--gradient-gold)" }}
+      >
+        Today's pick
+      </span>
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end justify-between gap-4">
+        <div className="text-white min-w-0">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--gold)] font-semibold">{item.category}</p>
+          <h1 className="text-2xl sm:text-4xl font-bold leading-tight tracking-tight mt-1 line-clamp-2">{item.name}</h1>
+          <p className="text-sm sm:text-base text-white/80 mt-1.5 font-semibold">
+            from <span className="text-[var(--gold)]">{formatKwacha(variant.price)}</span>
+          </p>
+        </div>
+        <button
+          onClick={onAdd}
+          aria-label={`Order ${item.name}`}
+          className={`shrink-0 h-12 sm:h-13 px-5 sm:px-6 rounded-full inline-flex items-center gap-2 text-sm font-bold tracking-wide transition-all active:scale-95 shadow-[var(--shadow-gold)] ${
+            justAdded ? "text-white" : "text-[oklch(0.14_0.012_60)]"
+          }`}
+          style={
+            justAdded
+              ? { background: "var(--gradient-leaf)" }
+              : { background: "var(--gradient-gold)" }
+          }
+        >
+          {justAdded ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {justAdded ? "Added" : "Order Now"}
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function FoodCard({ item }: { item: MenuItem }) {
+  const { onAdd, justAdded, variant } = useQuickAdd(item);
+  return (
+    <article className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elegant)] transition-all duration-300 aspect-[4/5] sm:aspect-[4/4.2]">
+      <img
+        src={item.image}
+        alt={item.name}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.012_60)]/95 via-[oklch(0.10_0.012_60)]/25 to-transparent" />
+      {item.featured && (
+        <span
+          className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
+          style={{ background: "var(--gradient-gold)" }}
+        >
+          Featured
+        </span>
+      )}
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
+        <div className="text-white min-w-0">
+          <h3 className="text-lg sm:text-xl font-bold leading-tight tracking-tight line-clamp-2">{item.name}</h3>
+          <p className="text-sm font-semibold mt-1 text-[var(--gold)]">{formatKwacha(variant.price)}</p>
+        </div>
+        <button
+          onClick={onAdd}
+          aria-label={`Order ${item.name}`}
+          className={`shrink-0 h-11 px-4 rounded-full inline-flex items-center gap-1.5 text-sm font-bold tracking-wide transition-all active:scale-95 shadow-[var(--shadow-gold)] ${
+            justAdded ? "text-white" : "text-[oklch(0.14_0.012_60)]"
+          }`}
+          style={
+            justAdded
+              ? { background: "var(--gradient-leaf)" }
+              : { background: "var(--gradient-gold)" }
+          }
+        >
+          {justAdded ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+          {justAdded ? "Added" : "Order"}
+        </button>
+      </div>
+    </article>
   );
 }
