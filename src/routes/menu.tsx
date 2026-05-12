@@ -114,11 +114,11 @@ function MenuPage() {
         <div className="fixed bottom-4 inset-x-0 z-30 px-5">
           <Link
             to="/order"
-            className="mx-auto max-w-2xl w-full flex items-center justify-between px-5 py-4 rounded-full text-primary-foreground font-semibold shadow-[var(--shadow-gold)] active:scale-[0.98] transition-transform"
-            style={{ background: "var(--gradient-gold)" }}
+            className="mx-auto max-w-2xl w-full flex items-center justify-between px-5 py-4 rounded-full text-white font-bold tracking-wide shadow-[var(--shadow-gold)] active:scale-[0.98] transition-transform hover:brightness-110"
+            style={{ background: "var(--gradient-terracotta)" }}
           >
             <span className="flex items-center gap-2">
-              <span className="h-7 w-7 grid place-items-center rounded-full bg-black/20 text-sm">{count}</span>
+              <span className="h-7 w-7 grid place-items-center rounded-full bg-white/20 text-sm font-bold">{count}</span>
               View Order
             </span>
             <span>Checkout →</span>
