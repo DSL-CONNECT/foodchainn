@@ -66,7 +66,7 @@
   /* FoodChainn — warm food-inspired palette: cream body, terracotta + sage,
      mustard gold + burgundy accents. Header stays charcoal (logo background). */
   --background: oklch(0.965 0.018 80);          /* warm cream */
-  --foreground: oklch(0.22 0.03 40);            /* deep cocoa */
+  --foreground: oklch(0.20 0.035 40);           /* deep cocoa — strong contrast on cream */
   --card: oklch(0.99 0.012 85);                 /* off-white */
   --card-foreground: oklch(0.22 0.03 40);
   --popover: oklch(0.99 0.012 85);
@@ -76,13 +76,13 @@
   --secondary: oklch(0.93 0.025 75);            /* sandy cream */
   --secondary-foreground: oklch(0.28 0.03 40);
   --muted: oklch(0.94 0.018 80);
-  --muted-foreground: oklch(0.42 0.025 50);
+  --muted-foreground: oklch(0.38 0.03 45);      /* readable on cream + card */
   --accent: oklch(0.6 0.09 130);                /* sage / olive */
   --accent-foreground: oklch(0.99 0.01 80);
   --destructive: oklch(0.46 0.17 22);           /* deep burgundy */
   --destructive-foreground: oklch(0.99 0.01 80);
-  --border: oklch(0.88 0.022 75);
-  --input: oklch(0.92 0.02 78);
+  --border: oklch(0.84 0.03 70);                /* warmer, more visible */
+  --input: oklch(0.90 0.025 75);
   --ring: oklch(0.62 0.16 38);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
