@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Plus, Check, ShoppingBag, MapPin, Star } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
 import { CartSheet } from "@/components/CartSheet";
+import { InstallBanner } from "@/components/InstallBanner";
 import { MENU, formatKwacha, type MenuItem } from "@/lib/menu";
 import { useCart } from "@/lib/cart";
 
@@ -22,24 +23,19 @@ function HomePage() {
   const [cartOpen, setCartOpen] = useState(false);
   const { count } = useCart();
 
-  // Food-first: every item with an image, biggest/featured first
-  const items = useMemo(() => {
+  const { hero, rest } = useMemo(() => {
     const withImage = MENU.filter((m) => !!m.image);
-    return [
-      ...withImage.filter((m) => m.featured),
-      ...withImage.filter((m) => !m.featured),
-    ];
+    const featured = [...withImage.filter((m) => m.featured), ...withImage.filter((m) => !m.featured)];
+    const heroItem = withImage.find((m) => m.id === "shallata-platter") ?? featured[0];
+    return { hero: heroItem, rest: featured.filter((m) => m.id !== heroItem?.id) };
   }, []);
-
-  const hero = items[0];
-  const rest = items.slice(1);
 
   return (
     <div className="min-h-screen bg-background pb-32">
       <AppHeader onCart={() => setCartOpen(true)} />
 
       <main className="mx-auto max-w-6xl px-4 sm:px-5 pt-4 sm:pt-6">
-        {/* Tiny location strip */}
+        {/* Location strip */}
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground mb-3 px-1">
           <MapPin className="h-3.5 w-3.5 text-[var(--gold)]" />
           <span className="font-medium">Classic Restaurant · Livingstone</span>
@@ -48,10 +44,15 @@ function HomePage() {
           <span>4.8</span>
         </div>
 
-        {/* HERO food card */}
+        {/* Install banner */}
+        <div className="mb-4">
+          <InstallBanner />
+        </div>
+
+        {/* Hero food card */}
         {hero && <HeroFoodCard item={hero} />}
 
-        {/* Big food grid */}
+        {/* Food grid */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
           {rest.map((item) => (
             <FoodCard key={item.id} item={item} />
@@ -110,18 +111,20 @@ function useQuickAdd(item: MenuItem) {
 function HeroFoodCard({ item }: { item: MenuItem }) {
   const { onAdd, justAdded, variant } = useQuickAdd(item);
   return (
-    <article className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-elegant)] aspect-[16/10] sm:aspect-[21/9]">
+    <article
+      className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-elegant)] aspect-[4/3] sm:aspect-[16/9] bg-[oklch(0.09_0.02_50)]"
+    >
       <img
         src={item.image}
         alt={item.name}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+        className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.012_60)]/95 via-[oklch(0.10_0.012_60)]/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.08_0.015_55)]/98 via-[oklch(0.08_0.015_55)]/30 to-transparent" />
       <span
         className="absolute top-4 left-4 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
         style={{ background: "var(--gradient-gold)" }}
       >
-        Today's pick
+        House Special
       </span>
       <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end justify-between gap-4">
         <div className="text-white min-w-0">
@@ -154,14 +157,16 @@ function HeroFoodCard({ item }: { item: MenuItem }) {
 function FoodCard({ item }: { item: MenuItem }) {
   const { onAdd, justAdded, variant } = useQuickAdd(item);
   return (
-    <article className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elegant)] transition-all duration-300 aspect-[4/5] sm:aspect-[4/4.2]">
+    <article
+      className="group relative w-full overflow-hidden rounded-3xl border border-border/60 shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elegant)] transition-all duration-300 aspect-[4/5] sm:aspect-[4/4.2] bg-[oklch(0.09_0.02_50)]"
+    >
       <img
         src={item.image}
         alt={item.name}
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+        className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.04]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.10_0.012_60)]/95 via-[oklch(0.10_0.012_60)]/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.08_0.015_55)]/98 via-[oklch(0.08_0.015_55)]/20 to-transparent" />
       {item.featured && (
         <span
           className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
@@ -172,6 +177,7 @@ function FoodCard({ item }: { item: MenuItem }) {
       )}
       <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
         <div className="text-white min-w-0">
+          <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--gold)]/80 font-semibold mb-0.5">{item.category}</p>
           <h3 className="text-lg sm:text-xl font-bold leading-tight tracking-tight line-clamp-2">{item.name}</h3>
           <p className="text-sm font-semibold mt-1 text-[var(--gold)]">{formatKwacha(variant.price)}</p>
         </div>

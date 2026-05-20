@@ -1,0 +1,19 @@
+{
+  "name": "Classic Restaurant — FoodChainn",
+  "short_name": "Classic Restaurant",
+  "description": "Order nshima, grilled meats, wraps and more from Classic Restaurant in Livingstone. Fast, no signup required.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a0f0a",
+  "theme_color": "#C9A84C",
+  "orientation": "portrait-primary",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/favicon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

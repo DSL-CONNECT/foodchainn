@@ -122,9 +122,11 @@ function OrderPage() {
           {lines.map((l) => (
             <div key={l.key} className="flex gap-3 bg-card rounded-2xl p-3 border border-border/60">
               {l.image ? (
-                <img src={l.image} alt={l.name} className="h-20 w-20 rounded-xl object-cover" />
+                <div className="shrink-0 h-20 w-20 rounded-xl overflow-hidden bg-[oklch(0.09_0.02_50)]">
+                  <img src={l.image} alt={l.name} className="h-full w-full object-contain" />
+                </div>
               ) : (
-                <div className="h-20 w-20 rounded-xl bg-secondary grid place-items-center text-2xl">🍴</div>
+                <div className="shrink-0 h-20 w-20 rounded-xl bg-secondary grid place-items-center text-2xl">🍴</div>
               )}
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2">

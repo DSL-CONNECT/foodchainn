@@ -24,26 +24,31 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
 
   return (
     <article className="group bg-card rounded-3xl overflow-hidden border border-border/60 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--gold)]/40 hover:shadow-[var(--shadow-elegant)] flex flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[oklch(0.09_0.02_50)]">
         {item.image ? (
           <img
             src={item.image}
             alt={item.name}
             loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+            className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center text-4xl text-muted-foreground/40">🍽️</div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-        {item.featured && (
-          <span
-            className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
-            style={{ background: "var(--gradient-gold)" }}
-          >
-            Featured
+        <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.08_0.015_55)]/60 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
+          {item.featured && (
+            <span
+              className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.14em] font-bold text-[oklch(0.14_0.012_60)] shadow-[var(--shadow-gold)]"
+              style={{ background: "var(--gradient-gold)" }}
+            >
+              Featured
+            </span>
+          )}
+          <span className="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.12em] font-semibold text-white/80 bg-black/40 backdrop-blur-sm border border-white/10">
+            {item.category}
           </span>
-        )}
+        </div>
       </div>
 
       <div className="flex flex-col flex-1 p-5 gap-4">
@@ -51,7 +56,7 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
           <h3 className="text-base font-bold text-foreground leading-snug tracking-tight line-clamp-1">
             {item.name}
           </h3>
-          <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-2 min-h-[2.6em]">
+          <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-3">
             {item.description}
           </p>
         </header>
